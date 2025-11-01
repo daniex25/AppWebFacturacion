@@ -1,0 +1,139 @@
+﻿@model IEnumerable<AppWebFacturacion.Models.Entidades.Registro>
+@using X.PagedList.Mvc.Core
+@using X.PagedList
+
+<div class="card card-primary card-outline mb-4">
+    <div class="card-header">
+        @* <i data-lte-icon="collapse" class="bi bi-list"></i> *@
+        @* <button type="button" class="btn btn-tool dropdown-toggle" data-bs-toggle="dropdown"> *@
+        <i class="bi bi-wrench"></i>
+        Listado de Registro - DB SQL
+        </button>
+    </div>
+    <div class="card-header">
+        <a class="btn btn-success btn-sm text-white" role="button" asp-action="Create">
+            <i class="bi bi-plus"></i>
+        </a>
+    </div>
+    <br />
+    <table class="table table-hover table-bordered table-sm">
+        <thead>
+            <tr class="table-info">
+                <th>
+                    <center>
+                        <strong>
+                            ID Registro
+                        </strong>
+                    </center>
+                </th>
+                <th>
+                    <center>
+                        <strong>
+                            Nombre Producto
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Precio Producto
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Empresa Producto
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Stock
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Nombre Cliente
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Apellido Cliente
+                        </strong>
+                    </center>
+                </th>
+
+                <th>
+                    <center>
+                        <strong>
+                            Registro
+                        </strong>
+                    </center>
+                </th>
+
+
+                <th>
+                    <center>
+                        <strong>
+                            Opciones
+                        </strong>
+                    </center>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td align="center">@item.IdRegistro</td>
+                    <td align="center">@item.Producto.NombreProducto</td>
+                    <td align="center">@item.Producto.PrecioProducto</td>
+                    <td align="center">@item.Producto.EmpresaProducto</td>
+                    <td align="center">@item.Producto.StockProducto</td>
+                    <td align="center">@item.Cliente.NombreCliente</td>
+                    <td align="center">@item.Cliente.ApellidoCliente</td>
+                    <td align="center">@item.FechaRegistro</td>
+                    <td align="center">
+                        <a class="btn btn-primary btn-sm text-white" role="button"
+                           asp-route-id="@item.IdRegistro" asp-action="Edit">
+                            <i a class="bi bi-pencil-square"></i>
+                        </a>
+                        <a class="btn btn-warning btn-sm text-white" role="button"
+                           asp-route-id="@item.IdRegistro" asp-action="Details">
+                            <i a class="bi bi-eye-fill"></i>
+                        </a>
+                        <a class="btn btn-danger btn-sm text-white" role="button"
+                           asp-route-id="@item.IdRegistro" asp-action="Delete">
+                            <i a class="bi bi-trash3-fill text-white"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="card-header">
+        <h3 class="card-title">
+            @Html.PagedListPager((IPagedList)Model,
+            page => Url.Action("ListadoRegistro",
+            "Registro", new { page = page }), PagedListRenderOptions.MinimalWithItemCountText)
+        </h3>
+    </div>
+    <div class="card-footer">
+        Empresa de inventarios S.A.
+        <a href="" class="link-primary">
+            Derechos Reservados "Empresa de Inventarios S.A."
+        </a>
+    </div>
+</div>
